@@ -2,6 +2,7 @@ package com.textile.factory.controller;
 
 import com.textile.factory.entity.SareeStock;
 import com.textile.factory.repository.SareeStockRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -27,9 +28,16 @@ public class SareeStockController {
         return ResponseEntity.of(sareeStockRepository.findById(designId));
     }
 
+    /** design_id is supplied by the client (it is the design's id), not generated. */
     @PostMapping
-    public SareeStock create(@RequestBody SareeStock stock) {
-        return sareeStockRepository.save(stock);
+    public ResponseEntity<SareeStock> create(@RequestBody SareeStock stock) {
+        if (stock.getDesignId() == null) {
+            return ResponseEntity.badRequest().build();
+        }
+        if (sareeStockRepository.existsById(stock.getDesignId())) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).build();
+        }
+        return ResponseEntity.ok(sareeStockRepository.save(stock));
     }
 
     @PutMapping("/{designId}")

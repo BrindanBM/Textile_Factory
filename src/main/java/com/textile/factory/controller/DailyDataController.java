@@ -1,8 +1,8 @@
 package com.textile.factory.controller;
 
 import com.textile.factory.entity.DailyData;
-import com.textile.factory.entity.DailyDataId;
 import com.textile.factory.repository.DailyDataRepository;
+import com.textile.factory.service.DailyDataService;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -15,9 +15,11 @@ import java.util.List;
 public class DailyDataController {
 
     private final DailyDataRepository dailyDataRepository;
+    private final DailyDataService dailyDataService;
 
-    public DailyDataController(DailyDataRepository dailyDataRepository) {
+    public DailyDataController(DailyDataRepository dailyDataRepository, DailyDataService dailyDataService) {
         this.dailyDataRepository = dailyDataRepository;
+        this.dailyDataService = dailyDataService;
     }
 
     /**
@@ -33,43 +35,41 @@ public class DailyDataController {
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to) {
         if (loomId != null && from != null && to != null) {
-            return dailyDataRepository.findByIdLoomIdAndIdDataDateBetween(loomId, from, to);
+            return dailyDataRepository.findByLoomIdAndDataDateBetween(loomId, from, to);
         }
         if (loomId != null) {
-            return dailyDataRepository.findByIdLoomId(loomId);
+            return dailyDataRepository.findByLoomId(loomId);
         }
         if (date != null) {
-            return dailyDataRepository.findByIdDataDate(date);
+            return dailyDataRepository.findByDataDate(date);
         }
         return dailyDataRepository.findAll();
     }
 
-    @GetMapping("/{loomId}/{date}")
-    public ResponseEntity<DailyData> getById(
-            @PathVariable Integer loomId,
-            @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
-        return ResponseEntity.of(dailyDataRepository.findById(new DailyDataId(loomId, date)));
+    @GetMapping("/{id}")
+    public ResponseEntity<DailyData> getById(@PathVariable Integer id) {
+        return ResponseEntity.of(dailyDataRepository.findById(id));
     }
 
-    /** Creates or overwrites the entry for (loomId, date). Body: {"sareeCount": 5} */
-    @PutMapping("/{loomId}/{date}")
-    public DailyData save(
-            @PathVariable Integer loomId,
-            @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date,
-            @RequestBody DailyData body) {
-        body.setId(new DailyDataId(loomId, date));
-        return dailyDataRepository.save(body);
+    /**
+     * Body: {"loomId": 1, "dataDate": "2026-12-01", "sareeCount": 5}
+     * Also adds sareeCount to saree_stock for the design on that loom.
+     */
+    @PostMapping
+    public DailyData create(@RequestBody DailyData dailyData) {
+        return dailyDataService.create(dailyData);
     }
 
-    @DeleteMapping("/{loomId}/{date}")
-    public ResponseEntity<Void> delete(
-            @PathVariable Integer loomId,
-            @PathVariable @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
-        DailyDataId id = new DailyDataId(loomId, date);
-        if (!dailyDataRepository.existsById(id)) {
-            return ResponseEntity.notFound().build();
-        }
-        dailyDataRepository.deleteById(id);
+    /** Updates the entry and corrects saree_stock by the difference. */
+    @PutMapping("/{id}")
+    public DailyData update(@PathVariable Integer id, @RequestBody DailyData dailyData) {
+        return dailyDataService.update(id, dailyData);
+    }
+
+    /** Deletes the entry and removes its sareeCount from saree_stock. */
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> delete(@PathVariable Integer id) {
+        dailyDataService.delete(id);
         return ResponseEntity.noContent().build();
     }
 }
