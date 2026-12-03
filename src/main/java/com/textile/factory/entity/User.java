@@ -1,7 +1,10 @@
 package com.textile.factory.entity;
 
+import com.textile.factory.enums.UserType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -27,6 +30,7 @@ public class User {
     @Column(name = "userName", nullable = false, length = 100)
     private String userName;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "user_type", nullable = false, length = 50)
-    private String userType;
+    private UserType userType;
 }
