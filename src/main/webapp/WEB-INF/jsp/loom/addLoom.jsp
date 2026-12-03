@@ -24,6 +24,7 @@
 
     <div class="card form-card">
         <form method="post" action="${pageContext.request.contextPath}/looms/add">
+            <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
             <div class="field">
                 <label for="loomId">Loom No.</label>
                 <input type="number" id="loomId" name="loomId" min="1" step="1" value="${loomId}"

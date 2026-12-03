@@ -1,5 +1,6 @@
 package com.textile.factory.entity;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.textile.factory.enums.UserType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -33,4 +34,10 @@ public class User {
     @Enumerated(EnumType.STRING)
     @Column(name = "user_type", nullable = false, length = 50)
     private UserType userType;
+
+    // BCrypt hash; null means this user cannot log in.
+    // WRITE_ONLY: accepted in API requests but never sent back in responses.
+    @JsonProperty(access = JsonProperty.Access.WRITE_ONLY)
+    @Column(name = "password", length = 100)
+    private String password;
 }

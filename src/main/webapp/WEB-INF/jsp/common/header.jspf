@@ -14,5 +14,13 @@
             <a href="${pageContext.request.contextPath}/looms" class="${activeNav == 'looms' ? 'active' : ''}">Looms</a>
             <a href="${pageContext.request.contextPath}/looms/add" class="${activeNav == 'addLoom' ? 'active' : ''}">Add Loom</a>
         </nav>
+        <div class="account">
+            <span class="account-name"><c:out value="${pageContext.request.userPrincipal.name}"/></span>
+            <%-- logout must be a POST with the CSRF token --%>
+            <form method="post" action="${pageContext.request.contextPath}/logout">
+                <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
+                <button type="submit" class="btn-signout">Sign out</button>
+            </form>
+        </div>
     </div>
 </header>
