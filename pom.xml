@@ -38,6 +38,11 @@
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-webmvc</artifactId>
 		</dependency>
+		<!-- Login (form login with session) and access control -->
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
 		<!-- JSP support: compiles and runs .jsp pages on the embedded Tomcat -->
 		<dependency>
 			<groupId>org.apache.tomcat.embed</groupId>
