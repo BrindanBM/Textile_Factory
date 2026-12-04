@@ -1,12 +1,15 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
-<c:set var="activeNav" value="addLoom"/>
+<c:set var="activeNav" value="looms"/>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Add Loom · Textile Factory</title>
+    <title>Add Loom · Venkateshwara Silks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/app.css">
 </head>
 <body>
@@ -24,6 +27,7 @@
 
     <div class="card form-card">
         <form method="post" action="${pageContext.request.contextPath}/looms/add">
+            <input type="hidden" name="${_csrf.parameterName}" value="${_csrf.token}">
             <div class="field">
                 <label for="loomId">Loom No.</label>
                 <input type="number" id="loomId" name="loomId" min="1" step="1" value="${loomId}"

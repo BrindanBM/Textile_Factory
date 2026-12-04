@@ -16,4 +16,7 @@ public interface UserRepository extends JpaRepository<User, Integer> {
     boolean existsByUserNameIgnoreCaseAndUserType(String userName, UserType userType);
 
     Optional<User> findFirstByUserNameIgnoreCaseAndUserType(String userName, UserType userType);
+
+    /** Users with this name who can log in (have a password). Used by the login. */
+    List<User> findByUserNameIgnoreCaseAndPasswordIsNotNull(String userName);
 }
