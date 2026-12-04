@@ -5,22 +5,30 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Sign in · Textile Factory</title>
+    <title>Sign in · Venkateshwara Silks</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="${pageContext.request.contextPath}/css/app.css">
 </head>
 <body class="login-page">
 <main class="login-wrap">
-    <div class="login-brand">
-        <span class="brand-mark">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round">
-                <path d="M5 3v18M10 3v18M14 3v18M19 3v18"/><path d="M2 12h20"/>
-            </svg>
+    <a class="login-brand" href="${pageContext.request.contextPath}/">
+        <span class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 40 40" width="48" height="48">
+                    <circle cx="20" cy="20" r="18" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                    <path d="M20 6c4 6 4 10 0 14-4-4-4-8 0-14zM20 34c-4-6-4-10 0-14 4 4 4 8 0 14zM6 20c6-4 10-4 14 0-4 4-8 4-14 0zM34 20c-6 4-10 4-14 0 4-4 8-4 14 0z" fill="currentColor" opacity=".9"/>
+                </svg>
         </span>
-        Textile Factory
-    </div>
+        <span class="brand-text">
+            <span class="brand-name">Venkateshwara</span>
+            <span class="brand-sub">Silks</span>
+        </span>
+    </a>
 
     <div class="card login-card">
-        <h1>Sign in</h1>
+        <h1>Welcome back</h1>
+        <p class="login-sub">Sign in to manage looms, weavers and saree stock.</p>
 
         <c:if test="${param.error != null}"><div class="msg msg-error">Wrong user name or password.</div></c:if>
         <c:if test="${param.logout != null}"><div class="msg msg-success">You have been signed out.</div></c:if>
@@ -37,6 +45,10 @@
             </div>
             <button type="submit" class="btn btn-primary btn-block">Sign in</button>
         </form>
+    </div>
+
+    <div class="login-foot">
+        <a class="back-home" href="${pageContext.request.contextPath}/">&larr; Back to home</a>
     </div>
 </main>
 </body>

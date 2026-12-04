@@ -21,14 +21,14 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         // let controllers forward to JSP views and the error page
                         .dispatcherTypeMatchers(DispatcherType.FORWARD, DispatcherType.ERROR).permitAll()
-                        // login page and its stylesheet are open; everything else needs a login
-                        .requestMatchers("/login", "/css/**", "/error").permitAll()
+                        // public home page, login page and stylesheets are open; everything else needs a login
+                        .requestMatchers("/", "/login", "/css/**", "/error").permitAll()
                         .anyRequest().authenticated())
 
-                // pages: login form at /login, then the looms page
+                // pages: login form at /login, then the factory dashboard
                 .formLogin(form -> form
                         .loginPage("/login")
-                        .defaultSuccessUrl("/looms", false)
+                        .defaultSuccessUrl("/factory", false)
                         .permitAll())
                 .logout(logout -> logout
                         .logoutSuccessUrl("/login?logout")
